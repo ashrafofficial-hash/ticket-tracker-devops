@@ -1,4 +1,4 @@
-\# Kubernetes Monitoring – Prometheus \& Grafana
+\# Kubernetes Monitoring - Prometheus \& Grafana
 
 
 
@@ -102,11 +102,13 @@ Grafana username: admin
 
 
 
-Dashboard: IT Ticket Tracker – DevOps Monitoring Dashboard
+Dashboard: \*\*DevOps Monitoring Dashboard\*\*
 
 
 
-Panels:
+The dashboard contains five panels:
+
+
 
 1\. Prometheus Target Health
 
@@ -116,19 +118,41 @@ Panels:
 
 4\. Kubernetes Pod Memory Usage
 
+5\. Ticket Tracker Running Pods
+
+
+
+CPU and memory panels display metrics for the Flask API and PostgreSQL pods.
+
+
+
+\### Dashboard Screenshot
+
+
+
+The dashboard screenshot is available at:
+
+
+
+`../docs/screenshots/grafana-dashboard-overview.png`
+
 
 
 \## Validation Commands
 
 
 
-\- kubectl get pods -n monitoring
+```powershell
 
-\- kubectl get services -n monitoring
+kubectl get pods -n monitoring
 
-\- kubectl get pvc -n monitoring
+kubectl get services -n monitoring
 
-\- helm list -n monitoring
+kubectl get pvc -n monitoring
+
+helm list -n monitoring
+
+```
 
 
 
@@ -142,7 +166,7 @@ Panels:
 
 \- The Grafana dashboard was configured through the Grafana UI.
 
-\- The application does not yet expose its own Prometheus /metrics endpoint.
+\- The application does not yet expose its own Prometheus `/metrics` endpoint.
 
 \- Kubernetes Secret values and Terraform state files must not be committed to Git.
 

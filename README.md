@@ -255,7 +255,7 @@ The local kind deployment is managed separately from the hosted GitHub Actions w
 
 ## Monitoring with Prometheus and Grafana
 
-Prometheus and Grafana are deployed to the local Kubernetes cluster using Helm.
+Prometheus and Grafana are deployed to the local Kubernetes cluster using Helm to monitor Kubernetes infrastructure and application workloads.
 
 ### Prometheus
 
@@ -263,18 +263,27 @@ Prometheus and Grafana are deployed to the local Kubernetes cluster using Helm.
 - Scraping of available Kubernetes metrics endpoints.
 - Seven-day data retention.
 - Persistent storage using a 2Gi PVC.
-- Resource requests and limits.
+- CPU and memory resource requests and limits.
 
 ### Grafana
 
-A monitoring dashboard named **IT Ticket Tracker - DevOps Monitoring Dashboard** was created with four panels:
+A dashboard named **DevOps Monitoring Dashboard** provides visibility into Kubernetes infrastructure health and resource utilization.
+
+The dashboard contains five panels:
 
 1. Prometheus Target Health.
 2. Kubernetes Running Pods.
 3. Kubernetes Pod CPU Usage.
 4. Kubernetes Pod Memory Usage.
+5. Ticket Tracker Running Pods.
+
+The CPU and memory panels display metrics for both the Flask API and PostgreSQL pods.
 
 Prometheus is configured as the Grafana data source.
+
+### Dashboard Screenshot
+
+![DevOps Monitoring Dashboard](docs/screenshots/grafana-dashboard-overview.png)
 
 ### Access Monitoring
 
@@ -284,9 +293,7 @@ Start Prometheus port forwarding:
 kubectl port-forward service/prometheus-server 9090:80 -n monitoring
 ```
 
-Open:
-
-`http://localhost:9090`
+Open: `http://localhost:9090`
 
 Start Grafana port forwarding in another PowerShell window:
 
@@ -294,11 +301,9 @@ Start Grafana port forwarding in another PowerShell window:
 kubectl port-forward service/grafana 3000:80 -n monitoring
 ```
 
-Open:
+Open: `http://localhost:3000`
 
-`http://localhost:3000`
-
-Grafana credentials are stored in a Kubernetes Secret. The local dashboard is configured through the Grafana UI and is not automatically provisioned from the repository.
+Grafana credentials are stored in a Kubernetes Secret. The dashboard is configured through the Grafana UI and is not automatically provisioned from the repository.
 
 **Monitoring configuration and instructions:** [monitoring/README.md](monitoring/README.md)
 
